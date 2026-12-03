@@ -7,8 +7,8 @@ export function ResultRow({
   tone = "default",
 }: {
   label: string;
-  /** Numeric result, or null for the neutral (no result) state. */
-  value: number | null;
+  /** Result (number or formatted text), or null for the neutral (no result) state. */
+  value: number | string | null;
   /** "success" shows the number in basil green (e.g. leftovers). */
   tone?: "default" | "success";
 }) {

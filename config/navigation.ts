@@ -3,6 +3,7 @@ import type { NavItem } from "@/types";
 export const mainNav: readonly NavItem[] = [
   { title: "Home", href: "/" },
   { title: "Pizza Calculator", href: "/pizza-calculator" },
+  { title: "Tools", href: "/tools" },
   { title: "Guides", href: "/#guides" },
   { title: "About Us", href: "/about" },
   { title: "Contact Us", href: "/contact" },

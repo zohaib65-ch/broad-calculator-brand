@@ -7,6 +7,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Fixed timezone so date/DST tests are deterministic (US DST: Mar 8 and Nov 1, 2026).
+    env: { TZ: "America/New_York" },
     include: ["**/*.test.ts"],
     exclude: ["node_modules/**", ".next/**"],
   },

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { calculators } from "@/config/calculators";
+import { getCalculator } from "@/config/calculators";
 import { footerNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import type { NavItem } from "@/types";
@@ -36,7 +36,11 @@ function FooterColumn({ title, items }: { title: string; items: readonly NavItem
 }
 
 export function Footer() {
-  const calculatorLinks = calculators.map((calculator) => ({ title: calculator.title, href: calculator.href }));
+  const pizza = getCalculator("pizza-calculator");
+  const calculatorLinks = [
+    { title: "All calculators", href: "/tools" },
+    { title: pizza.title, href: pizza.href },
+  ];
   return (
     <footer className="mt-auto border-t bg-subtle">
       <Container className="py-12">

@@ -9,6 +9,7 @@ const staticRoutes: { path: string; priority: number; changeFrequency: "weekly" 
     priority: 0.9,
     changeFrequency: "monthly" as const,
   })),
+  { path: "/tools", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.4, changeFrequency: "yearly" },
   { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
