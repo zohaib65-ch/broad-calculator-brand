@@ -15,7 +15,7 @@ export function Header() {
           <NavLinks />
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild className="hidden sm:inline-flex">
+          <Button asChild variant="outline" className="hidden hover:border-tomato hover:bg-background sm:inline-flex">
             <Link href={headerCta.href}>{headerCta.title}</Link>
           </Button>
           <MobileNav />

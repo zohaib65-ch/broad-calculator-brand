@@ -32,8 +32,8 @@ export function NavLinks({
               aria-current={active ? "page" : undefined}
               className={cn(
                 "flex min-h-11 items-center rounded-md transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                vertical ? "border-b px-1 text-base" : "px-3 text-sm",
-                active ? "font-medium text-foreground" : "text-muted-foreground",
+                vertical ? "border-b px-1 text-base" : "px-3 text-[15px]",
+                active ? "font-medium text-foreground" : "text-body",
               )}
             >
               {item.title}

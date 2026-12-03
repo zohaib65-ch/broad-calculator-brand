@@ -17,7 +17,7 @@ export function CalculatorShell({ title, description, id, inputs, results, resul
   return (
     <div ref={ref} className={cn("rounded-lg border bg-background shadow-[0_1px_3px_rgba(28,25,23,0.06)]", className)}>
       <div className="grid lg:grid-cols-12">
-        <div className="p-5 sm:p-8 lg:col-span-7">
+        <div className="p-5 sm:p-8 lg:col-span-7 lg:border-r">
           <h3 id={`${id}-title`} className="text-xl font-semibold">
             {title}
           </h3>
@@ -27,9 +27,9 @@ export function CalculatorShell({ title, description, id, inputs, results, resul
         <div
           ref={resultsRef}
           id={`${id}-results`}
-          className="scroll-mt-24 border-t p-5 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l"
+          className="scroll-mt-24 border-t p-5 sm:p-8 lg:sticky lg:top-20 lg:col-span-5 lg:self-start lg:border-t-0"
         >
-          <div className="lg:sticky lg:top-24">{results}</div>
+          {results}
         </div>
       </div>
     </div>

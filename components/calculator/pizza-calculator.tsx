@@ -24,6 +24,7 @@ const sizeOptions = PIZZA_SIZES.map((size, index) => ({
   value: size.value,
   label: size.label,
   detail: `${size.diameterIn}″ · ${size.defaultSlices} slices`,
+  slices: size.defaultSlices,
   scale: index / (PIZZA_SIZES.length - 1),
 }));
 

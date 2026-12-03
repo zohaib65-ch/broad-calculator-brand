@@ -47,9 +47,9 @@ export default async function HomePage() {
 
       {/* Hero */}
       <section aria-labelledby="hero-heading">
-        <Container className="grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr]">
+        <Container className="grid items-center gap-8 py-10 md:py-12 lg:grid-cols-[1.4fr_1fr] lg:gap-6">
           <div>
-            <h1 id="hero-heading" className="text-5xl font-bold text-balance md:text-6xl">
+            <h1 id="hero-heading" className="text-5xl font-bold text-balance md:text-[3.5rem] md:leading-[1.05]">
               Plan the Perfect Pizza Party
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-body">
@@ -65,7 +65,7 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <PizzaIllustration className="mx-auto max-w-56 sm:max-w-72 lg:max-w-80" />
+          <PizzaIllustration className="mx-auto max-w-44 sm:max-w-56 lg:max-w-64" />
         </Container>
       </section>
 
@@ -75,6 +75,7 @@ export default async function HomePage() {
         title="How many pizzas do you need?"
         description="Enter your guests and adjust the numbers."
         tone="subtle"
+        className="pt-10 md:pt-12"
       >
         <PizzaCalculator />
         <p className="mt-6 text-base text-body">
