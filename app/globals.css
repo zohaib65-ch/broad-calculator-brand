@@ -1,26 +1,120 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-tomato: var(--brand-tomato);
+  --color-basil: var(--brand-basil);
+  --color-saffron: var(--brand-saffron);
+  --color-body: var(--brand-body);
+  --color-subtle: var(--brand-subtle);
+
+  /* One radius scale: controls 7px, cards 11px. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.4375rem;
+  --radius-lg: 0.6875rem;
+  --radius-xl: 0.6875rem;
+  --radius-2xl: 0.6875rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Brand colours are defined once in `config/site.ts` and exposed on <html>
+ * as `--brand-*` custom properties by the root layout. Light theme only.
+ */
+:root {
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-foreground);
+  --foreground: var(--brand-foreground);
+  --muted-foreground: var(--brand-muted-foreground);
+  --background: var(--brand-background);
+  --card: var(--brand-background);
+  --border: var(--brand-border);
+  --input: var(--brand-input);
+  --ring: var(--brand-tomato);
+  --destructive: var(--brand-destructive);
+
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--brand-subtle);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--brand-subtle);
+  --accent: var(--brand-subtle);
+  --accent-foreground: var(--foreground);
+  --radius: 0.6875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-feature-settings: "cv11", "ss01";
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-body antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Long-form content styling (guides, legal pages, info sections). */
+@layer components {
+  .prose-content {
+    @apply max-w-[42rem] text-base leading-7 text-body;
+  }
+  .prose-content > * + * {
+    @apply mt-4;
+  }
+  .prose-content h2 {
+    @apply mt-12 scroll-mt-24 text-2xl font-semibold;
+  }
+  .prose-content h3 {
+    @apply mt-10 scroll-mt-24 text-xl font-semibold;
+  }
+  .prose-content ul {
+    @apply list-disc space-y-2 pl-5 marker:text-muted-foreground;
+  }
+  .prose-content ol {
+    @apply list-decimal space-y-2 pl-5 marker:text-muted-foreground;
+  }
+  .prose-content a {
+    @apply text-primary underline underline-offset-4 hover:text-primary-hover;
+  }
+  .prose-content strong {
+    @apply font-semibold text-foreground;
+  }
 }

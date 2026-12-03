@@ -1,69 +1,127 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AdSlot } from "@/components/ads/ad-slot";
+import { PizzaIllustration } from "@/components/brand/pizza-illustration";
+import { PizzaCalculator } from "@/components/calculator/pizza-calculator";
+import { PizzaSizeTable } from "@/components/calculator/pizza-size-table";
+import { FaqSection } from "@/components/content/faq-section";
+import { GuidesList } from "@/components/content/guides-list";
+import { HowItWorks } from "@/components/content/how-it-works";
+import { InfoSection } from "@/components/content/info-section";
+import { ProTip } from "@/components/content/pro-tip";
+import { TableOfContents } from "@/components/content/table-of-contents";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
+import { JsonLd } from "@/components/seo/json-ld";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
+import { homeFaqs } from "@/content/faqs";
+import { pizzaPlanningGuide, pizzaProTips, pizzaSteps } from "@/lib/calculators/pizza/content";
+import { getPublishedGuides } from "@/lib/guides";
+import { buildMetadata, organizationJsonLd, webPageJsonLd, websiteJsonLd } from "@/lib/seo";
 
-export default function Home() {
+const pageTitle = "Pizza Party Calculator & Planning Guide";
+const pageDescription =
+  "Find out how many pizzas you need for your guests. Estimate slices, pizza sizes and servings for any party with our free pizza calculator and planning guide.";
+
+export const metadata: Metadata = {
+  ...buildMetadata({ title: pageTitle, description: pageDescription, path: "/" }),
+  // The home page uses the full title without the "| Brand" template suffix.
+  title: { absolute: `${siteConfig.name} – ${pageTitle}` },
+};
+
+const textLink = "text-primary underline underline-offset-4 hover:text-primary-hover";
+
+export default async function HomePage() {
+  const guides = await getPublishedGuides(3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <JsonLd
+        nodes={[
+          organizationJsonLd(),
+          websiteJsonLd(),
+          webPageJsonLd({ name: pageTitle, description: pageDescription, path: "/" }),
+        ]}
+      />
+
+      {/* Hero */}
+      <section aria-labelledby="hero-heading">
+        <Container className="grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <h1 id="hero-heading" className="text-5xl font-bold text-balance md:text-6xl">
+              Plan the Perfect Pizza Party
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-body">
+              Find out how many pizzas you need for your guests with our easy-to-use pizza calculator. Estimate
+              slices, pizza sizes, and servings in seconds.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button asChild size="lg">
+                <Link href="#calculator">Calculate Pizzas</Link>
+              </Button>
+              <Link href="#planning-guide" className={`text-base ${textLink}`}>
+                Read the pizza guide
+              </Link>
+            </div>
+          </div>
+          <PizzaIllustration className="mx-auto max-w-56 sm:max-w-72 lg:max-w-80" />
+        </Container>
+      </section>
+
+      {/* Calculator */}
+      <Section
+        id="calculator"
+        title="How many pizzas do you need?"
+        description="Enter your guests and adjust the numbers."
+        tone="subtle"
+      >
+        <PizzaCalculator />
+        <p className="mt-6 text-base text-body">
+          See the formula, party examples and tips on the{" "}
+          <Link href="/pizza-calculator" className={textLink}>
+            full pizza calculator page
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <HowItWorks steps={pizzaSteps} />
+
+      <AdSlot slot={siteConfig.ads.slots.homeAfterHowItWorks} />
+
+      {/* Planning guide */}
+      <Section
+        id="planning-guide"
+        title="Pizza planning guide"
+        description="Practical advice for ordering the right amount of pizza for any group."
+        tone="subtle"
+      >
+        <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
+          <TableOfContents headings={pizzaPlanningGuide.map((block) => block.heading)} />
+          <div className="space-y-12">
+            {pizzaPlanningGuide.map((block, index) => (
+              <div key={block.heading} className="space-y-6">
+                <InfoSection block={block} level={3}>
+                  {/* The size reference table belongs with "How pizza size affects…". */}
+                  {index === 1 ? <PizzaSizeTable /> : null}
+                </InfoSection>
+                {index === 0 ? <ProTip>{pizzaProTips[0]}</ProTip> : null}
+                {index === pizzaPlanningGuide.length - 1 ? <ProTip>{pizzaProTips[1]}</ProTip> : null}
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </Section>
+
+      <AdSlot slot={siteConfig.ads.slots.homeAfterGuide} />
+
+      <FaqSection faqs={homeFaqs} />
+
+      {/* Latest guides */}
+      <Section id="guides" title="Latest guides" tone="subtle">
+        <GuidesList guides={guides} />
+      </Section>
+    </>
   );
 }

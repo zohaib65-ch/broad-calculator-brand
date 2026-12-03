@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // URLs never end with a slash; Next.js permanently redirects "/about/" to "/about".
+  trailingSlash: false,
+  poweredByHeader: false,
   turbopack: {
     rules: {
       "*.css": {
